@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mega Zoom Optique | Excellence Optique à Rabat</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://unpkg.com/scrollreveal"></script>
+
+    <style>
+        :root {
+            --vert-medical: #004d40;
+            --vert-whatsapp: #25d366;
+            --blanc: #ffffff;
+            --anthracite: #263238;
+            --gris-fond: #f4f7f6;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* --- RÉGLAGES DE BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            color: var(--anthracite); 
+            background-color: var(--blanc);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, .logo { font-family: 'Playfair Display', serif; }
+        h3, h4, .nav-links a, .btn-main { font-family: 'Montserrat', sans-serif; }
+
+        /* --- 1. BANDEAU LIVRAISON --- */
+        .delivery-bar {
+            background: var(--vert-medical);
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            z-index: 1100;
+        }
+
+        /* --- 2. NAVIGATION STICKY & GLASSMORPHISM --- */
+        header {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: transparent;
+        }
+
+        header.scrolled nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(15px);
+            padding: 12px 5%;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+        }
+
+        .logo { font-size: 1.6rem; color: var(--vert-medical); text-decoration: none; font-weight: 800; }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { text-decoration: none; color: var(--anthracite); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; transition: var(--transition); }
+        .nav-links a:hover { color: var(--vert-medical); }
+
+        /* --- 3. HERO (clario-20.png.jpeg) --- */
+        .hero {
+            height: 85vh;
+            background: linear-gradient(rgba(0, 77, 64, 0.65), rgba(0, 77, 64, 0.45)), 
+                        url('clario-20.png.jpeg') no-repeat center center/cover;
+            display: flex; align-items: center; justify-content: center; text-align: center; color: white;
+        }
+        .hero h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); margin-bottom: 10px; }
+        .hero p { font-size: 1.4rem; font-weight: 300; margin-bottom: 35px; letter-spacing: 2px; }
+
+        .btn-main {
+            background: var(--vert-medical); color: white; padding: 18px 40px; text-decoration: none;
+            border-radius: 50px; font-weight: 700; text-transform: uppercase; font-size: 0.9rem;
+            transition: var(--transition); border: 2px solid var(--vert-medical); cursor: pointer;
+        }
+        .btn-main:hover { background: transparent; border-color: white; transform: translateY(-3px); }
+
+        /* --- 4. SECTION SANTÉ (clario-8.png.jpeg) --- */
+        .section-padding { padding: 80px 5%; }
+        .flex-container { display: flex; align-items: center; gap: 50px; flex-wrap: wrap; }
+        .flex-text { flex: 1; min-width: 300px; }
+        .flex-img { flex: 1; min-width: 300px; }
+        .flex-img img { width: 100%; border-radius: 20px; box-shadow: 15px 15px 0 var(--vert-medical); transition: var(--transition); }
+        .section-title { font-size: 2.8rem; color: var(--vert-medical); margin-bottom: 25px; line-height: 1.2; }
+
+        /* --- 5. SERVICES ACCOMPAGNEMENT 360° --- */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin-top: 40px; }
+        .service-card { 
+            background: var(--gris-fond); padding: 40px 30px; border-radius: 15px; text-align: center; transition: var(--transition); 
+            border-bottom: 4px solid transparent;
+        }
+        .service-card:hover { transform: translateY(-10px); border-color: var(--vert-medical); background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .service-card i { font-size: 3rem; color: var(--vert-medical); margin-bottom: 20px; }
+
+        /* --- 6. SLIDER CATALOGUE INFINI (clario-1 à 7) --- */
+        .slider { overflow: hidden; background: white; padding: 60px 0; }
+        .slider-track { display: flex; width: calc(250px * 14); animation: scroll-infinite 25s linear infinite; }
+        .slider-track img { width: 250px; height: 180px; object-fit: contain; padding: 0 30px; }
+        @keyframes scroll-infinite { 0% { transform: translateX(0); } 100% { transform: translateX(calc(-250px * 7)); } }
+
+        /* --- 7. FORMULAIRE RDV --- */
+        .form-section { background: var(--gris-fond); border-radius: 50px; }
+        .form-container { max-width: 800px; margin: 0 auto; background: white; padding: 50px; border-radius: 25px; box-shadow: 0 15px 40px rgba(0,0,0,0.05); }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        input, select { width: 100%; padding: 15px; border: 1.5px solid #eee; border-radius: 8px; font-family: 'Poppins'; }
+        .full-width { grid-column: span 2; }
+
+        /* --- 8. L'EXPERT (clario-19 + miniatures) --- */
+        .expert-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 20px; }
+        .expert-gallery img { width: 100%; height: 90px; object-fit: cover; border-radius: 8px; opacity: 0.8; transition: 0.3s; }
+        .expert-gallery img:hover { opacity: 1; transform: scale(1.05); }
+
+        /* --- 9 & 10. GRILLES ÉQUIPEMENTS & BOUTIQUE --- */
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 30px; }
+        .grid-item { overflow: hidden; border-radius: 15px; height: 350px; cursor: pointer; }
+        .grid-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.8s ease; }
+        .grid-item:hover img { transform: scale(1.15); }
+
+        /* --- 11. FOOTER --- */
+        footer { background: var(--anthracite); color: white; padding: 70px 5% 30px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .footer-col h4 { color: var(--blanc); margin-bottom: 20px; font-size: 1.1rem; border-left: 3px solid var(--vert-medical); padding-left: 10px; }
+        .footer-col p, .footer-col a { color: #bbb; text-decoration: none; font-size: 0.9rem; margin-bottom: 10px; display: block; }
+        .footer-col a:hover { color: white; }
+
+        /* --- FLOATERS (WhatsApp & Chatbot) --- */
+        .whatsapp-float {
+            position: fixed; bottom: 30px; right: 30px; width: 65px; height: 65px; background: var(--vert-whatsapp);
+            color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; z-index: 2000; text-decoration: none; animation: pulse-green 2s infinite; box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        .chat-container { position: fixed; bottom: 30px; left: 30px; z-index: 2000; }
+        .chat-bubble { width: 65px; height: 65px; background: var(--vert-medical); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; color: white; cursor: pointer; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+        .chat-window { position: absolute; bottom: 80px; left: 0; width: 350px; background: white; border-radius: 20px; box-shadow: 0 15px 50px rgba(0,0,0,0.15); display: none; overflow: hidden; border: 1px solid #eee; }
+        .chat-window.active { display: block; animation: fadeInUp 0.4s ease; }
+        .chat-header { background: var(--vert-medical); color: white; padding: 20px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+        .chat-body { padding: 20px; max-height: 450px; overflow-y: auto; }
+        .chat-q { background: #f0f4f3; padding: 12px; border-radius: 10px; margin-bottom: 10px; cursor: pointer; font-size: 0.85rem; font-weight: 600; border-left: 4px solid var(--vert-medical); transition: 0.3s; }
+        .chat-q:hover { background: #e2ebe9; }
+        #chat-answer { margin-top: 15px; padding: 15px; background: #fafafa; border-radius: 10px; font-size: 0.85rem; border: 1px solid #eee; display: none; line-height: 1.5; color: #444; }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .form-grid { grid-template-columns: 1fr; }
+            .section-title { font-size: 2.1rem; }
+            .chat-window { width: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="delivery-bar">🚚 Livraison gratuite partout au Maroc</div>
+
+    <header id="main-header">
+        <nav>
+            <a href="#" class="logo">Mega Zoom Optique</a>
+            <div class="nav-links">
+                <a href="#home">Accueil</a>
+                <a href="#services">Services</a>
+                <a href="#expert">L'Expert</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Mega Zoom Optique</h1>
+            <p>Votre Vision, Notre Engagement</p>
+            <a href="#rdv" class="btn-main">Prendre Rendez-vous</a>
+        </div>
+    </section>
+
+    <section class="section-padding" id="priorite">
+        <div class="flex-container">
+            <div class="flex-text">
+                <h2 class="section-title">Votre Vision... <br>Notre Engagement !</h2>
+                <p>Notre mission est simple : garantir une précision optique absolue et un confort visuel optimal pour chaque patient. Chaque prise de mesure et chaque montage de verres sont réalisés avec une rigueur chirurgicale, s'appuyant sur l'expertise d'un opticien diplômé et des équipements de diagnostic de haute technologie.</p>
+            </div>
+            <div class="flex-img">
+                <img src="clario-8.png.jpeg" alt="Santé Visuelle">
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="services" style="background: var(--gris-fond);">
+        <h2 class="section-title" style="text-align: center;">Accompagnement 360°</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-eye"></i>
+                <h3>Examen de la Vue</h3>
+                <p>Mesure précise avec réfractomètre automatique.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-microscope"></i>
+                <h3>Contactologie</h3>
+                <p>Adaptation de lentilles souples et rigides.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-glasses"></i>
+                <h3>Conseil & Visagisme</h3>
+                <p>Choix de montures selon votre morphologie.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-tools"></i>
+                <h3>Montage & Réparation</h3>
+                <p>Atelier technique sur place.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="slider">
+        <h2 class="section-title" style="text-align: center; margin-bottom: 40px;">Collection Solaire Exclusive</h2>
+        <div class="slider-track">
+            <img src="clario-1.png.png"><img src="clario-2.png.png"><img src="clario-3.png.png"><img src="clario-4.png.png"><img src="clario-5.png.png"><img src="clario-6.png.png"><img src="clario-7.png.png">
+            <img src="clario-1.png.png"><img src="clario-2.png.png"><img src="clario-3.png.png"><img src="clario-4.png.png"><img src="clario-5.png.png"><img src="clario-6.png.png"><img src="clario-7.png.png">
+        </div>
+    </div>
+
+    <section class="section-padding form-section" id="rdv">
+        <div class="form-container">
+            <h2 class="section-title" style="text-align: center;">Prendre Rendez-vous</h2>
+            <form id="rdvForm">
+                <div class="form-grid">
+                    <input type="text" id="nom" placeholder="Nom" required>
+                    <input type="text" id="prenom" placeholder="Prénom" required>
+                    <input type="tel" id="tel" placeholder="Téléphone" required>
+                    <select id="motif" required>
+                        <option value="">Motif de visite</option>
+                        <option>Examen de vue</option>
+                        <option>Achat lunettes</option>
+                        <option>Lentilles</option>
+                        <option>Réparation</option>
+                    </select>
+                    <input type="date" id="date" class="full-width" required>
+                    <button type="submit" class="btn-main full-width">Confirmer ma demande</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="section-padding" id="expert">
+        <div class="flex-container">
+            <div class="flex-img">
+                <img src="clario-19.png.jpeg" alt="Hamza Bahassi" style="border-radius: 30px;">
+                <div class="expert-gallery">
+                    <img src="clario-13.png.jpeg"><img src="clario-14.png.jpeg"><img src="clario-15.png.jpeg">
+                    <img src="clario-16.png.jpeg"><img src="clario-17.png.jpeg"><img src="clario-18.png.jpeg">
+                </div>
+            </div>
+            <div class="flex-text">
+                <h4 style="color: var(--vert-medical); text-transform: uppercase;">À Votre Service</h4>
+                <h2 class="section-title">Un Expert Visionnaire à votre Écoute</h2>
+                <p>Notre établissement est dirigé par <strong>M. Hamza Bahassi</strong>, opticien diplômé de l'école IPIAB (Promotion 2021). Passionné par l'optométrie, il met son expertise et sa rigueur au service de votre santé visuelle. Le cabinet dispose d'un plateau technique complet pour une précision absolue.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="background: var(--gris-fond);">
+        <h2 class="section-title" style="text-align: center;">Précision et Innovation</h2>
+        <div class="grid-4">
+            <div class="grid-item"><img src="clario-9.png.jpeg"></div>
+            <div class="grid-item"><img src="clario-10.png.jpeg"></div>
+            <div class="grid-item"><img src="clario-11.png.jpeg"></div>
+            <div class="grid-item"><img src="clario-12.png.jpeg"></div>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <h2 class="section-title" style="text-align: center;">Notre Boutique</h2>
+        <div class="grid-4">
+            <div class="grid-item"><img src="clario-9.png.jpeg"></div>
+            <div class="grid-item"><img src="clario-10.png.jpeg"></div>
+            <div class="grid-item"><img src="clario-11.png.jpeg"></div>
+            <div class="grid-item"><img src="clario-12.png.jpeg"></div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="#" class="logo" style="color: white;">Mega Zoom</a>
+                <p>Votre partenaire santé visuelle de confiance à Rabat.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <p>📍 Bloc 8 N°15 Bis Youssoufia, Rabat</p>
+                <p>📞 07 52 93 41 07</p>
+                <p>✉️ bahassih@gmail.com</p>
+            </div>
+            <div class="footer-col">
+                <h4>Horaires</h4>
+                <p>Lun - Sam : 09:30 - 20:00</p>
+                <p>Dimanche : Fermé</p>
+            </div>
+            <div class="footer-col">
+                <h4>Suivez-nous</h4>
+                <div style="display: flex; gap: 15px;">
+                    <a href="https://instagram.com/mega.zoom_off" target="_blank"><i class="fab fa-instagram fa-2x"></i></a>
+                    <a href="#"><i class="fab fa-tiktok fa-2x"></i></a>
+                </div>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 40px; opacity: 0.5; font-size: 0.8rem;">&copy; 2026 Mega Zoom Optique. Tous droits réservés.</p>
+    </footer>
+
+    <a href="https://wa.me/212752934107?text=Bonjour%20Mega%20Zoom%20Optique%2C%20j%27aimerais%20avoir%20plus%20d%27informations" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <div class="chat-container">
+        <div class="chat-bubble" id="chatToggle"><i class="fas fa-comment-medical"></i></div>
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header"><span>Assistant Mega Zoom</span><i class="fas fa-times" id="chatClose" style="cursor:pointer;"></i></div>
+            <div class="chat-body">
+                <div class="chat-q" onclick="showAns(1)">👓 Comment bien choisir mes lunettes ?</div>
+                <div class="chat-q" onclick="showAns(2)">💧 Yeux secs et irrités, que faire ?</div>
+                <div class="chat-q" onclick="showAns(3)">🕒 Fatigue visuelle sur écran ?</div>
+                <div class="chat-q" onclick="showAns(4)">🧼 Comment nettoyer mes verres ?</div>
+                <div id="chat-answer"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Navigation Scrolled
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('main-header');
+            header.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // 2. Chatbot Logic
+        const chatWindow = document.getElementById('chatWindow');
+        const chatToggle = document.getElementById('chatToggle');
+        const chatClose = document.getElementById('chatClose');
+        const chatAns = document.getElementById('chat-answer');
+
+        chatToggle.onclick = () => chatWindow.classList.toggle('active');
+        chatClose.onclick = () => chatWindow.classList.remove('active');
+
+        function showAns(id) {
+            const responses = {
+                1: "<strong>Conseils Visagisme :</strong><br>- Visage ROND → montures angulaires/rectangulaires.<br>- Visage CARRÉ → montures rondes/ovales.<br>- Visage OVALE → toutes les formes vous conviennent !<br>- Visage EN CŒUR → montures sans bord inférieur.<br>Hamza Bahassi vous conseille gratuitement en magasin !",
+                2: "<strong>Solutions Yeux Secs :</strong><br>1. Larmes artificielles sans conservateurs.<br>2. Règle du 20-20-20.<br>3. Clignez des yeux consciemment.<br>4. Évitez la clim directe.<br>5. Hydratez-vous bien.",
+                3: "<strong>Réduire la fatigue :</strong><br>✓ Règle 20-20-20.<br>✓ Ajustez la luminosité.<br>✓ Évitez les reflets.<br>✓ Verres anti-lumière bleue.<br>✓ Vraies pauses de 10 min toutes les 2h.",
+                4: "<strong>Nettoyage Pro :</strong><br>❌ Pas d'essuie-tout ou tissus rugueux.<br>✅ Méthode :<br>1. Rincez à l'eau tiède.<br>2. Savon doux (liquide vaisselle).<br>3. Frottez doucement.<br>4. Séchez avec une microfibre propre."
+            };
+            chatAns.innerHTML = responses[id];
+            chatAns.style.display = 'block';
+        }
+
+        // 3. Form Alert
+        document.getElementById('rdvForm').onsubmit = (e) => {
+            e.preventDefault();
+            const prenom = document.getElementById('prenom').value;
+            alert(`Merci ${prenom}, nous avons bien reçu votre demande. Nous vous contacterons très prochainement !`);
+            e.target.reset();
+        };
+
+        // 4. ScrollReveal Animations
+        ScrollReveal().reveal('.flex-text, .service-card, .grid-item', {
+            delay: 200, distance: '40px', origin: 'bottom', duration: 1000, interval: 150
+        });
+        ScrollReveal().reveal('.flex-img', { delay: 300, distance: '40px', origin: 'right', duration: 1000 });
+    </script>
+</body>
+</html>
